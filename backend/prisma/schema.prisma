@@ -1,0 +1,41 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Category {
+  id        String   @id @default(cuid())
+  name      String
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  courses   Course[]
+}
+
+model Course {
+  id           String    @id @default(cuid())
+  categoryId   String
+  category     Category  @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  name         String
+  order        Int       @default(0)
+  videoUrl     String?
+  thumbnailUrl String?
+  description  String?
+  createdAt    DateTime  @default(now())
+  lessons      Lesson[]
+}
+
+model Lesson {
+  id        String   @id @default(cuid())
+  courseId  String
+  course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  name      String
+  order     Int      @default(0)
+  pdfUrl          String?
+  abstractUrl     String?
+  ebookEmbedCode  String?
+  createdAt       DateTime @default(now())
+}
