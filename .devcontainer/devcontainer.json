@@ -1,0 +1,30 @@
+{
+  "name": "利河伯學習資源系統",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:20",
+  "postCreateCommand": "npm install",
+  "forwardPorts": [5173],
+  "portsAttributes": {
+    "5173": {
+      "label": "網站預覽",
+      "onAutoForward": "openPreview"
+    }
+  },
+  "secrets": {
+    "VITE_SUPABASE_URL": {},
+    "VITE_SUPABASE_ANON_KEY": {},
+    "VITE_ADMIN_PASSWORD": {}
+  },
+  "postStartCommand": "echo 'VITE_SUPABASE_URL='$VITE_SUPABASE_URL > .env && echo 'VITE_SUPABASE_ANON_KEY='$VITE_SUPABASE_ANON_KEY >> .env && echo 'VITE_ADMIN_PASSWORD='$VITE_ADMIN_PASSWORD >> .env",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode"
+      ],
+      "settings": {
+        "editor.fontSize": 14,
+        "editor.tabSize": 2
+      }
+    }
+  }
+}
