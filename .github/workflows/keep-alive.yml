@@ -1,0 +1,18 @@
+name: Keep Supabase Alive
+
+on:
+  schedule:
+    - cron: '0 8 */3 * *'  # 每3天早上8點執行一次
+  workflow_dispatch:         # 允許手動執行
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase
+        run: |
+          curl -s \
+            "https://lshvtqtcvdlwctrirhzz.supabase.co/rest/v1/categories?select=id&limit=1" \
+            -H "apikey: sb_publishable_WrefhLsxaFBPcUYwJNK26w_pUMVgoOB" \
+            -H "Authorization: Bearer sb_publishable_WrefhLsxaFBPcUYwJNK26w_pUMVgoOB"
+          echo "✅ Supabase ping 成功"
